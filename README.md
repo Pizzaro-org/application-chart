@@ -9,3 +9,14 @@ Validate with helm lint . -f ../catalog-service/values.yaml. Package with helm p
 ## Ingress
 
 Ingress is disabled by default. Set `ingress.enabled` to `true` to expose the release Service through an Ingress controller. The default class is `haproxy` and the default host is `localhost`. Override `ingress.className` and `ingress.host` for the environment. The route uses the `/` prefix and the Service's `http` port.
+
+## Private images
+
+Set `imagePullSecrets` to a list of Kubernetes Secret references in the release namespace, for example
+
+```yaml
+imagePullSecrets:
+  - name: ghcr-credentials
+```
+
+The default is an empty list. Create the registry Secret separately and keep credentials out of values files and Git.
