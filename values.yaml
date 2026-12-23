@@ -1,0 +1,14 @@
+port: 8080
+env: []
+secretName: ""
+readinessPath: /ready
+livenessPath: /health
+resources:
+  requests:
+    cpu: 20m
+    memory: 32Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+extraVolumes: []
+extraVolumeMounts: []
