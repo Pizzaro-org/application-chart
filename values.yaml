@@ -1,6 +1,7 @@
 port: 8080
 env: []
 secretName: ""
+imagePullSecrets: []
 readinessPath: /ready
 livenessPath: /health
 resources:
